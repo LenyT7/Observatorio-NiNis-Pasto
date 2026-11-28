@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Observatorio NiNi · Pasto 2020–2024</title>
+<meta name="description" content="Qué porcentaje de jóvenes de 15 a 28 años en Pasto no estudia ni trabaja, a quiénes afecta más y cómo cambió entre 2020 y 2024. Datos oficiales del DANE (GEIH).">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cab">
+  <div class="in">
+    <h1>Observatorio NiNi · Pasto</h1>
+    <p>Jóvenes de 15 a 28 años de la cabecera municipal de Pasto que no estudian ni están ocupados. Cifras calculadas a partir de los microdatos oficiales de la Gran Encuesta Integrada de Hogares (GEIH) del DANE, 2020–2024.</p>
+  </div>
+</header>
+
+<nav class="menu" aria-label="Secciones">
+  <ul>
+    <li><a href="#resumen">Resumen</a></li>
+    <li><a href="#evolucion">Evolución</a></li>
+    <li><a href="#quienes">Quiénes</a></li>
+    <li><a href="#genero">Mujeres y hogar</a></li>
+    <li><a href="#estacion">Estacionalidad</a></li>
+    <li><a href="#simulador">Simulador</a></li>
+    <li><a href="#metodo">Metodología</a></li>
+    <li><a href="#descargas">Descargas</a></li>
+  </ul>
+</nav>
+
+<main id="contenido" tabindex="-1">
+  <div id="estado" class="cargando card" role="status" aria-live="polite">Cargando datos…</div>
+  <noscript><div class="card aviso"><strong>Se necesita JavaScript</strong> para ver los gráficos. Los datos están en <a href="datos.json">datos.json</a>.</div></noscript>
+
+  <div id="app" hidden>
+
+  <section id="resumen" aria-labelledby="t-resumen">
+    <h2 id="t-resumen">Resumen: qué encontramos</h2>
+    <div class="card hero">
+      <div class="gran" id="gran"></div>
+      <div>
+        <p id="explica-nini" style="margin-top:0"></p>
+        <p class="nota" id="def-nini"></p>
+      </div>
+    </div>
+    <div class="grid g3" id="kpis" style="margin-top:16px"></div>
+    <h3>Los hallazgos principales</h3>
+    <ul class="hallazgos" id="hallazgos"></ul>
+    <p class="aviso" style="margin-top:14px"><strong>Cómo leer estas cifras.</strong> Son estimaciones a partir de una encuesta, por eso van con un intervalo de confianza del 95 %: el rango donde, con alta probabilidad, está el valor real. Describen asociaciones entre características y ser NiNi; no demuestran que una característica sea la causa.</p>
+  </section>
+
+  <section id="evolucion" aria-labelledby="t-evo">
+    <h2 id="t-evo">Evolución 2020–2024</h2>
+    <p class="lead">Porcentaje de jóvenes de 15 a 28 años que no estudian ni están ocupados.</p>
+    <div class="card">
+      <div class="ctl" role="group" aria-label="Escala de tiempo">
+        <button type="button" data-evo="anio" aria-pressed="true">Por año</button>
+        <button type="button" data-evo="trim" aria-pressed="false">Por trimestre</button>
+        <button type="button" data-evo-sexo="no" aria-pressed="true">Total</button>
+        <button type="button" data-evo-sexo="si" aria-pressed="false">Mujeres y hombres</button>
+      </div>
+      <div id="g-evo"></div>
+      <p class="nota" id="nota-evo"></p>
+    </div>
+    <p class="aviso" style="margin-top:12px"><strong>Cuidado con 2020 y 2021.</strong> En 2020 faltan los datos de estudio de marzo y abril, y en 2021 el DANE ajustó los factores de expansión por el cambio de marco poblacional. Por eso, las comparaciones más seguras son entre 2022 y 2024. Más detalle en la <a href="#metodo">metodología</a>.</p>
+  </section>
+
+  <section id="quienes" aria-labelledby="t-quienes">
+    <h2 id="t-quienes">Quiénes son más afectados</h2>
+    <p class="lead">Porcentaje NiNi dentro de cada grupo, promedio 2020–2024.</p>
+    <div class="grid g2">
+      <div class="card"><div id="g-sexo"></div></div>
+      <div class="card"><div id="g-edad"></div></div>
+      <div class="card"><div id="g-edu"></div></div>
+      <div class="card"><div id="g-hogar"></div></div>
+    </div>
+    <div class="card" style="margin-top:16px"><div id="g-edad-simple"></div></div>
+  </section>
+
+  <section id="genero" aria-labelledby="t-genero">
+    <h2 id="t-genero">La brecha entre mujeres y hombres</h2>
+    <p class="lead" id="lead-genero"></p>
+    <div class="grid g2">
+      <div class="card"><div id="g-brecha-perfil"></div></div>
+      <div class="card"><div id="g-hogar-sexo"></div></div>
+    </div>
+    <div class="card" style="margin-top:16px"><div id="g-brecha-pasos"></div></div>
+    <div class="card" style="margin-top:16px"><div id="g-descomp"></div></div>
+  </section>
+
+  <section id="estacion" aria-labelledby="t-est">
+    <h2 id="t-est">Estacionalidad: diciembre y enero</h2>
+    <p class="lead" id="lead-est"></p>
+    <div class="card">
+      <div class="ctl" role="group" aria-label="Grupo de edad">
+        <button type="button" data-mes="Todos" aria-pressed="true">Todos</button>
+        <button type="button" data-mes="15-17 años" aria-pressed="false">15 a 17 años</button>
+        <button type="button" data-mes="18-28 años" aria-pressed="false">18 a 28 años</button>
+      </div>
+      <div id="g-mes"></div>
+    </div>
+  </section>
+
+  <section id="simulador" aria-labelledby="t-sim">
+    <h2 id="t-sim">Simulador de perfiles</h2>
+    <p class="lead">Elija las características de dos perfiles y compare la probabilidad estimada de ser NiNi en Pasto, con el nivel del año 2024. Usa el modelo estadístico de la sección de metodología.</p>
+    <div class="sim" id="sim"></div>
+    <p class="aviso" style="margin-top:14px"><strong>Importante.</strong> El resultado es un promedio estimado para jóvenes con esas características en 2024, no una predicción sobre una persona. No explica por qué alguien es NiNi y no tiene en cuenta factores que la encuesta no mide. <span id="sim-nota-vac"></span></p>
+  </section>
+
+  <section id="metodo" aria-labelledby="t-met">
+    <h2 id="t-met">Metodología y validación</h2>
+    <div class="card">
+      <details open><summary>Tres enfoques metodológicos</summary>
+        <ol>
+          <li><b>Estimación descriptiva con diseño muestral:</b> porcentaje de jóvenes NiNi con factores de expansión e intervalos de confianza agrupados por hogar. Responde cuántos son y cómo cambia entre grupos y años.</li>
+          <li><b>Modelos de probabilidad:</b> modelo lineal, logit y probit con efectos marginales promedio. Responde qué características se asocian con ser NiNi, dejando lo demás igual.</li>
+          <li><b>Descomposición de la brecha de género:</b> Oaxaca-Blinder y Fairlie. Responde cuánto de la diferencia entre mujeres y hombres se debe a que tienen características distintas y cuánto a que esas características se asocian de forma distinta con el NiNi.</li>
+        </ol>
+      </details>
+      <details><summary>Definición y datos</summary>
+        <ul>
+          <li id="m-def"></li>
+          <li id="m-fuente"></li>
+          <li>Población: personas de 15 a 28 años de la cabecera municipal de Pasto (departamento 52, clase 1 de la GEIH).</li>
+          <li id="m-n"></li>
+          <li id="m-pond"></li>
+        </ul>
+      </details>
+      <details><summary>Validación contra el DANE</summary>
+        <div id="m-valid"></div>
+      </details>
+      <details><summary>Cortes de serie y datos faltantes</summary>
+        <ul id="m-cortes"></ul>
+      </details>
+      <details><summary>Modelos estadísticos</summary>
+        <div id="m-modelos"></div>
+      </details>
+      <details><summary>Descomposición de la brecha de género</summary>
+        <div id="m-descomp"></div>
+      </details>
+      <details><summary>Qué tan bien ajusta el modelo</summary>
+        <p class="nota">Porcentaje observado frente al predicho por el modelo con interacciones.</p>
+        <div id="m-calib"></div>
+      </details>
+      <details><summary>Limitaciones</summary>
+        <ul>
+          <li>La GEIH es una encuesta: toda cifra tiene error de muestreo, que se refleja en los intervalos.</li>
+          <li>Los efectos de los modelos son asociaciones, no causas.</li>
+          <li>Cuando el DANE cambió el cuestionario de nivel educativo en 2022, la comparación del nivel educativo entre antes y después de 2022 es menos confiable.</li>
+          <li>Con los datos de la encuesta no se puede saber por qué una persona no estudia ni trabaja (por ejemplo, cuidado del hogar, desaliento o falta de oferta).</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section id="descargas" aria-labelledby="t-desc">
+    <h2 id="t-desc">Descargas y reproducibilidad</h2>
+    <div class="card">
+      <ul>
+        <li><a href="datos.json" download>datos.json</a>: todas las cifras de esta página, con sus intervalos.</li>
+        <li><a href="validacion_dane.csv" download>validacion_dane.csv</a>: comparación de las tasas de Pasto con los anexos del DANE.</li>
+        <li>Los scripts de construcción de la base y de análisis están en la carpeta <code>scripts/</code> del repositorio.</li>
+      </ul>
+      <p class="nota">Fuente de los datos originales: DANE, GEIH. Esta página es un trabajo de análisis independiente y no es una publicación oficial del DANE.</p>
+    </div>
+  </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="in">
+    <strong>Observatorio NiNi · Pasto.</strong> Datos: DANE, Gran Encuesta Integrada de Hogares (GEIH), 2020–2024. Cálculos propios con factores de expansión del DANE.
+    <a href="https://github.com/lenyt7/Observatorio-NiNis-Pasto">Repositorio</a>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
